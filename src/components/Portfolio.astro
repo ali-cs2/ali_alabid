@@ -1,0 +1,489 @@
+---
+import Icon from './Icon.astro';
+import { collection } from '../lib/work';
+import '../styles/global.css';
+const { lang } = Astro.props,
+  ar = lang === 'ar';
+const t = (en, arabic) => (ar ? arabic : en);
+const work = collection(ar);
+const me = t('Ali Bashar Alabid', 'علي بشار العبد');
+const role = t('AI Developer & Researcher', 'مطوّر وباحث في الذكاء الاصطناعي');
+const intro = t(
+  'I build AI systems and immersive experiences that bring the cultural heritage of Iraq into the digital world.',
+  'أطوّر أنظمة ذكاء اصطناعي وتجارب تفاعلية تنقل تراث العراق إلى العالم الرقمي.',
+);
+const nav = [
+  ['home', t('Home', 'الرئيسية')],
+  ['work', t('Work', 'المشاريع')],
+  ['research', t('Research', 'الأبحاث')],
+  ['about', t('About', 'عنّي')],
+];
+const email = 'its.ali.novus@gmail.com';
+const socials = [
+  ['GitHub', 'github', 'https://github.com/ali-cs2'],
+  ['LinkedIn', 'linkedin', 'https://www.linkedin.com/in/its-ali-alabid'],
+  [t('Email', 'البريد'), 'mail', 'mailto:' + email],
+];
+const more = [
+  [
+    t('NABU · Seals of Nineveh', 'نَبو · ألواح نينوى المفقودة'),
+    t('Narrative game', 'لعبة قصصية'),
+    'https://seals-of-nineveh.vercel.app/',
+  ],
+  [
+    t('Mesopotamia Museum', 'متحف بلاد الرافدين'),
+    t('Digital museum', 'متحف رقمي'),
+    'https://mesopotamia-museum.vercel.app/',
+  ],
+  [
+    t('Dr. Wael Ali Al-Nahhas Museum', 'متحف د. وائل علي النحاس'),
+    t('Digital archive', 'أرشيف رقمي'),
+    'https://dr-wael-digital-museum.vercel.app/',
+  ],
+];
+const achievements = [
+  [
+    t('Best Student Poster', 'أفضل ملصق طلابي'),
+    t(
+      'Digitalization of Cultural Heritage Conference · Cyprus, 2025',
+      'مؤتمر رقمنة التراث الثقافي · قبرص، 2025',
+    ),
+  ],
+  [
+    t('Informatik Festival', 'مهرجان إنفورماتيك'),
+    t(
+      'Represented digital heritage and AI initiatives in Germany, 2025',
+      'مثّلت مبادرات التراث الرقمي والذكاء الاصطناعي في ألمانيا، 2025',
+    ),
+  ],
+  [
+    t('AI Heritage Exhibition', 'معرض التراث والذكاء الاصطناعي'),
+    t(
+      'Led seven people restoring and animating 24 historical artworks.',
+      'قدت فريقاً من سبعة أشخاص لترميم وتحريك 24 عملاً فنياً تاريخياً.',
+    ),
+  ],
+  [
+    t('Iraqi Innovation & Creativity Challenge', 'تحدّي العراق للابتكار والإبداع'),
+    t('Eighth place nationwide', 'المركز الثامن على مستوى العراق'),
+  ],
+  [
+    t('Archaeological Tourism Conference', 'مؤتمر السياحة الآثارية'),
+    t(
+      'Mentored 12 students presenting local archaeology through posters.',
+      'أشرفت على 12 طالباً لعرض آثار المنطقة عبر ملصقات بحثية.',
+    ),
+  ],
+];
+---
+
+<!doctype html>
+<html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{me} — {role}</title>
+    <meta name="description" content={intro} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta property="og:title" content={me + ' — ' + role} />
+    <meta property="og:description" content={intro} />
+    <meta property="og:image" content="https://ali-alabid.vercel.app/images/nineveh.webp" />
+    <link rel="alternate" hreflang="ar" href="https://ali-alabid.vercel.app/ar/" />
+    <link rel="alternate" hreflang="en" href="https://ali-alabid.vercel.app/" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href={ar ? '/fonts/arabic.woff2' : '/fonts/manrope.woff2'}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a class="skip" href="#work">
+      {t('Skip to projects', 'تخطَّ إلى المشاريع')}
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#home" aria-label={me}>
+          <img src="/mark.svg" width="58" height="41" alt="" />
+        </a>
+        <nav id="nav">
+          {nav.map(([id, name]) => (
+            <a href={'#' + id}>{name}</a>
+          ))}
+          <a class="mini" href="#contact">
+            {t('Contact', 'تواصل')}
+          </a>
+        </nav>
+        <div class="tools">
+          <button
+            id="sound"
+            aria-pressed="false"
+            data-on={t('Sound on', 'الصوت مفعّل')}
+            data-off={t('Sound off', 'الصوت مغلق')}
+            aria-label={t('Play or pause music', 'تشغيل الموسيقى أو إيقافها')}
+          >
+            <span class="wave" aria-hidden="true">
+              {[6, 13, 20, 10, 16, 7].map((h, i) => (
+                <i style={'height:' + h + 'px;animation-delay:-' + i * 0.27 + 's'}></i>
+              ))}
+            </span>
+            <span id="sound-label">{t('Sound off', 'الصوت مغلق')}</span>
+          </button>
+          <audio loop preload="none" src="/audio/tigris.mp3"></audio>
+          <a id="language" href={ar ? '/' : '/ar/'} lang={ar ? 'en' : 'ar'}>
+            {t('عربي', 'EN')}
+          </a>
+          <a class="pill small" href="#contact">
+            {t('Let’s talk', 'تواصل معي')}
+            <Icon name="arrow" size={16} />
+          </a>
+          <button
+            class="mini"
+            id="menu"
+            aria-expanded="false"
+            aria-controls="nav"
+            aria-label={t('Menu', 'القائمة')}
+          >
+            <Icon name="menu" size={24} />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="wrap">
+        <div class="intro">
+          <div class="eyebrow">
+            <span></span>
+            {role}
+          </div>
+          <h1>
+            {t('Ali Bashar', 'علي بشار')}
+            <br />
+            {t('Alabid', 'العبد')}<em>.</em>
+          </h1>
+          <p>{intro}</p>
+          <div class="actions">
+            <a class="pill primary" href="#work">
+              {t('Explore work', 'استكشف مشاريعي')}
+              <Icon name="down" />
+            </a>
+            <a class="pill" href="/files/resume-cv.pdf" download="Ali-Bashar-Alabid-CV.pdf">
+              {t('Download CV', 'تحميل السيرة')}
+              <Icon name="download" />
+            </a>
+          </div>
+        </div>
+        <figure class="specimen" dir="ltr">
+          <div class="art">
+            <div class="orbit"></div>
+            <img
+              alt={t(
+                'An illustrated Assyrian Lamassu dissolving into points of light',
+                'تصوّر فني للثور المجنّح الآشوري يتحوّل إلى نقاط ضوئية',
+              )}
+              src="/images/nineveh.webp"
+              width="1254"
+              height="1254"
+              fetchpriority="high"
+              draggable="false"
+            />
+            <canvas aria-hidden="true"></canvas>
+            <span class="cross first"></span>
+            <span class="cross last"></span>
+            <div class="beam">
+              <span>
+                <Icon name="move" size={21} />
+              </span>
+            </div>
+            <input
+              id="scan"
+              type="range"
+              min="0"
+              max="100"
+              value="64"
+              aria-label={t('Drag to scan the Lamassu illustration', 'اسحب لمسح رسم الثور المجنّح')}
+            />
+          </div>
+          <figcaption>
+            <span class="dot"></span>
+            {t('Lamassu', 'لاماسو')}
+            <b>/</b>
+            {t('Drag to scan', 'اسحب للمسح')}
+          </figcaption>
+        </figure>
+        <div class="home-end">
+          <div class="location">
+            <Icon name="pin" size={16} />
+            {t('Mosul, Iraq', 'الموصل، العراق')}
+            <i></i>
+            <time dir="ltr"></time>
+          </div>
+          <div class="social">
+            {socials.map(([title, icon, url]) => (
+              <a href={url} aria-label={title} title={title} target="_blank" rel="noopener noreferrer">
+                <Icon name={icon} size={20} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="wrap chapter" id="work">
+        <div class="eyebrow">
+          <span></span>
+          {t('01 / Projects', '٠١ / المشاريع')}
+        </div>
+        <h2>
+          {t('Selected work', 'مشاريع مختارة')}<em>.</em>
+        </h2>
+        <div class="selector">
+          {work.map((p, i) => (
+            <button data-index={i} aria-pressed={i === 0} aria-controls="project">
+              {p.title}
+            </button>
+          ))}
+        </div>
+        <div id="project">
+          <div class="machine">
+            <div class="meta">
+              <span id="figure-no" dir="ltr">
+                FIG. 01 / 06
+              </span>
+              <span id="assembly"></span>
+            </div>
+            <div id="model" dir="ltr" aria-hidden="true"></div>
+            <div class="machine-controls">
+              <button class="pill small" id="explode" aria-pressed="false">
+                <Icon name="layers" />
+                <span>{t('Explode view', 'تفكيك المجسّم')}</span>
+              </button>
+              <input
+                type="range"
+                id="separate"
+                value="0"
+                min="0"
+                max="100"
+                aria-label={t('Separate project layers', 'فصل طبقات المشروع')}
+              />
+              <output for="separate" dir="ltr">
+                0%
+              </output>
+            </div>
+          </div>
+          <div class="details">
+            {work.map((p, i) => (
+              <article data-model={p.id} hidden={i !== 0}>
+                <div class="field">{p.field}</div>
+                <h3>{p.title}</h3>
+                <strong>{p.role}</strong>
+                <p>{p.copy}</p>
+                <div class="parts">
+                  {p.parts.map(([name], j) => (
+                    <button data-part={j} aria-pressed={j === 0}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+                <p class="explain" aria-live="polite">
+                  {p.parts.map(([, copy], j) => (
+                    <span hidden={j !== 0}>{copy}</span>
+                  ))}
+                </p>
+                <div class="links">
+                  {p.links.map(([label, url]) => (
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {label}
+                      <Icon name="arrow" size={15} />
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+            <div class="paging">
+              <button id="prev" aria-label={t('Previous project', 'المشروع السابق')}>
+                <Icon name="right" />
+              </button>
+              <button id="next" aria-label={t('Next project', 'المشروع التالي')}>
+                <Icon name="right" />
+              </button>
+              <span id="count" dir="ltr" aria-live="polite">
+                01 / 06
+              </span>
+            </div>
+          </div>
+        </div>
+        <h3 class="sub">{t('More to explore', 'مشاريع أخرى')}</h3>
+        {more.map(([title, field, url]) => (
+          <a class="row" href={url} target="_blank" rel="noopener noreferrer">
+            <span>{title}</span>
+            <small>{field}</small>
+            <Icon name="arrow" size={23} />
+          </a>
+        ))}
+      </section>
+      <section class="wrap chapter" id="research">
+        <div class="eyebrow">
+          <span></span>
+          {t('02 / Research', '٠٢ / الأبحاث')}
+        </div>
+        <h2>
+          {t('Digital heritage', 'التراث الرقمي')}<em>.</em>
+        </h2>
+        <div class="paper">
+          <div>
+            <div class="field">{t('Publication · INFORMATIK 2025', 'بحث منشور · INFORMATIK 2025')}</div>
+            <h3>
+              {t(
+                'Photogrammetry based digital twin for Mar Mattai Monastery',
+                'توأم رقمي لدير مار متى باستخدام المسح التصويري',
+              )}
+            </h3>
+            <p>
+              {t(
+                'For our study of Mar Mattai, we matched features in photographs taken from different angles. These matches locate points in space, gradually revealing the shape of the building.',
+                'في دراستنا لدير مار متى، طابقنا المعالم الظاهرة في صور ملتقطة من زوايا مختلفة. تساعدنا هذه المطابقات على تحديد مواقع النقاط في الفضاء، فيظهر شكل المبنى تدريجياً.',
+              )}
+            </p>
+            <a class="pill small" href={work[0].links[0][1]} target="_blank" rel="noopener noreferrer">
+              {t('Read publication', 'قراءة البحث')}
+              <Icon name="arrow" />
+            </a>
+          </div>
+          <figure class="cloud">
+            <div class="meta">
+              <span>{t('Point cloud study', 'سحابة نقاط توضيحية')}</span>
+              <span id="quantity" dir="ltr"></span>
+            </div>
+            <canvas
+              id="twin"
+              width="1000"
+              height="740"
+              role="img"
+              aria-label={t('Illustrative monastery model made of points', 'نموذج توضيحي لدير مكوّن من نقاط')}
+            ></canvas>
+            <input
+              type="range"
+              id="orbit"
+              min="0"
+              max="360"
+              value="35"
+              aria-label={t('Orbit the point cloud', 'تدوير سحابة النقاط')}
+              dir="ltr"
+            />
+            <button id="spin" aria-pressed="false">
+              <Icon name="move" />
+              <span>{t('Rotate', 'تدوير')}</span>
+            </button>
+            <figcaption>{t('Drag to orbit · Illustrative model', 'اسحب للتدوير · نموذج توضيحي')}</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="wrap chapter" id="about">
+        <div class="bio">
+          <img src="/images/ali.webp" alt={me} width="780" height="780" loading="lazy" />
+          <div>
+            <div class="eyebrow">
+              <span></span>
+              {t('03 / About me', '٠٣ / عنّي')}
+            </div>
+            <h2>
+              {t('Based in Mosul', 'من الموصل')}<em>.</em>
+            </h2>
+            <p>
+              {t(
+                'I’m Ali, a computer science student at Al-Noor University, graduating in July 2027. I lead operations at the Al-Noor Center for Digital Heritage, bringing software developers, AI researchers and 3D artists together.',
+                'أنا علي، طالب علوم حاسوب في جامعة النور، ومن المتوقّع أن أتخرّج في تموز 2027. أدير العمليات في مركز النور للتراث الرقمي وأُنسّق عمل مطوّري البرمجيات وباحثي الذكاء الاصطناعي وفنّاني النمذجة ثلاثية الأبعاد.',
+              )}
+            </p>
+            <p>
+              {t(
+                'I work in Arabic and English. My tools include Python, YOLO, JavaScript, PHP and MySQL. I also trained in cultural heritage digitization at Brandenburg University of Applied Sciences.',
+                'أعمل بالعربية والإنجليزية، وأستخدم Python وYOLO وJavaScript وPHP وMySQL. تلقّيت تدريباً على رقمنة التراث الثقافي في جامعة براندنبورغ للعلوم التطبيقية.',
+              )}
+            </p>
+            <div class="links">
+              <a href="https://center.alnoor.edu.iq/en" target="_blank" rel="noopener noreferrer">
+                {t('Visit the center', 'زيارة المركز')}
+                <Icon name="arrow" />
+              </a>
+              <a href="/files/resume-cv.pdf" target="_blank" rel="noopener">
+                {t('View CV', 'عرض السيرة')}
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <h3 class="sub">{t('Recognition & leadership', 'الإنجازات والقيادة')}</h3>
+        {achievements.map(([title, detail]) => (
+          <div class="row">
+            <span>{title}</span>
+            <small>{detail}</small>
+          </div>
+        ))}
+      </section>
+    </main>
+    <footer class="wrap chapter" id="contact">
+      <div class="eyebrow">
+        <span></span>
+        {t('04 / Contact', '٠٤ / التواصل')}
+      </div>
+      <h2>
+        {t('Let’s talk', 'لنتواصل')}<em>.</em>
+      </h2>
+      <div class="mail">
+        <a href={'mailto:' + email} dir="ltr">
+          {email}
+        </a>
+        <button id="copy" aria-label={t('Copy email', 'نسخ البريد')}>
+          <Icon name="copy" />
+        </button>
+        <span role="status"></span>
+      </div>
+      <div class="bottom">
+        <span>
+          © {new Date().getFullYear()} {me}
+        </span>
+        {socials.slice(0, 2).map(([name, , url]) => (
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {name}
+            <Icon name="arrow" size={15} />
+          </a>
+        ))}
+        <a href="#home">
+          {t('Back to top', 'للأعلى')}
+          <Icon name="down" size={16} />
+        </a>
+      </div>
+    </footer>
+    <noscript>
+      <style is:inline>
+        .machine,
+        .parts,
+        .paging,
+        .selector,
+        .cloud,
+        #sound,
+        #copy,
+        #menu,
+        .art input,
+        .beam,
+        figcaption,
+        .explain {
+          display: none;
+        }
+        #project,
+        .paper,
+        article[hidden] {
+          display: block !important;
+        }
+        article + article {
+          border-top: 1px solid #555;
+          margin-top: 32px;
+          padding-top: 32px;
+        }
+      </style>
+    </noscript>
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>
