@@ -1,0 +1,82 @@
+<svg viewBox="0 0 720 400" aria-hidden="true" class="crossroads">
+  <defs>
+    <g id="car">
+      <rect x="-23" y="-12" width="46" height="24" rx="6" fill="currentColor" stroke="#142326" />
+      <path d="M-10-11h22l5 3V8l-5 3h-22l-6-4V-7Z" fill="#26383a" />
+      <rect x="-10" y="-8" width="19" height="16" rx="2" fill="currentColor" />
+      <path d="M21-9v6m0 6v6" stroke="#f8dd9f" stroke-width="2" />
+      <path d="M-21-9v6m0 6v6" stroke="#de5f46" stroke-width="2" />
+      <rect x="-27" y="-16" width="54" height="32" stroke="#b4eccc" stroke-width="1.25" fill="none" />
+    </g>
+    <g id="tree">
+      <circle r="18" cx="5" cy="4" fill="#253e37" />
+      <circle r="16" fill="#476258" />
+      <circle r="12" cx="-3" cy="-2" fill="#5a7565" />
+    </g>
+    <g id="block">
+      <rect x="-80" y="-50" width="160" height="100" fill="#2c3f3f" />
+      <rect x="-89" y="-58" width="160" height="100" stroke="#9baca0" stroke-width="4" fill="#64776f" />
+      <rect x="-60" y="-30" width="54" height="42" fill="#4c605c" />
+      <path d="M12-25h37M12-17h37M12-9h37M12-1h37" stroke="#afbab0" stroke-width="3" />
+    </g>
+  </defs>
+  <rect width="720" height="400" fill="#39524b" />
+  {[0, 1].map((i) => (
+    <g transform={i ? 'rotate(180 360 200)' : ''}>
+      <use href="#block" x="94" y="38" />
+      <use href="#block" x="630" y="40" />
+      {[25, 75, 144, 200, 248, 465, 509, 578, 662].map((x) => (
+        <use href="#tree" x={x} y="110" />
+      ))}
+    </g>
+  ))}
+  {[116, 92].map((width, i) => (
+    <path d="M0 200H720M360 0V400" stroke={i ? '#243336' : '#99a99f'} stroke-width={width} />
+  ))}
+  <path
+    d="M0 200H308M411 200H720M360 0V146M360 252V400"
+    stroke="#d1c696"
+    stroke-dasharray="15 9"
+    stroke-width="2"
+  />
+  {[0, 90, 180, 270].map((angle) => (
+    <g transform={'rotate(' + angle + ' 360 200)'}>
+      <path d="M290 201v40M290 201v40" stroke="#bbc6b8" stroke-width="4" />
+      <path d="M303 159v84" stroke="#94a59e" stroke-width="10" stroke-dasharray="4 3" />
+      <rect x="260" y="249" width="32" height="15" rx="4" fill="#131f20" />
+      <circle
+        class="red"
+        data-axis={angle % 180 ? 'y' : 'x'}
+        cx="269"
+        cy="256"
+        r="5"
+        fill={angle % 180 ? '#ff7259' : '#3e4b49'}
+      />
+      <circle
+        class="green"
+        data-axis={angle % 180 ? 'y' : 'x'}
+        cx="282"
+        cy="256"
+        r="5"
+        fill={angle % 180 ? '#344b49' : '#90ffc0'}
+      />
+    </g>
+  ))}
+  <g id="cross-lane">
+    {[0, 1, 2].map((i) => (
+      <use
+        href="#car"
+        color={['#dbdfcb', '#f29762', '#779e9c'][i]}
+        transform={'translate(337 ' + (113 - 44 * i) + ') rotate(90) scale(.78)'}
+      />
+    ))}
+  </g>
+  <g id="lane">
+    {['#eae8d7', '#ed9452', '#9ebabe', '#e9bc79', '#cbd1c6', '#b95a3e'].map((color, i) => (
+      <g class="vehicle" color={color} transform={'translate(' + (265 - 48 * i) + ' 222) scale(.84)'}>
+        <use href="#car" />
+        {i === 0 && <path class="ambulance" d="M-7 0H6M0-7V7" stroke="#ac270e" stroke-width="4" />}
+      </g>
+    ))}
+  </g>
+</svg>

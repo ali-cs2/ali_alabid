@@ -3,3 +3,8 @@ dist/
 .astro/
 .vercel/
 .env*
+
+# Local Codex tools and sessions
+.agents/skills/
+.codex/agents/
+.impeccable/config.local.json

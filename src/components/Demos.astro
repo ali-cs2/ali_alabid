@@ -1,0 +1,239 @@
+---
+import Icon from './Icon.astro';
+import Intersection from './Intersection.astro';
+const { ar } = Astro.props;
+const t = (en, arabic) => (ar ? arabic : en);
+const titles = [
+  t('Nineveh', 'نينوى'),
+  t('Computer Vision', 'الرؤية الحاسوبية'),
+  t('The Tigris', 'دجلة'),
+];
+const sites = [
+  t('Al-Nuri Mosque', 'الجامع النوري'),
+  t('Mosul Museum', 'متحف الموصل'),
+  t('Nineveh', 'نينوى'),
+];
+const shots = [t('Uruk', 'أوروك'), t('Gilgamesh', 'جلجامش'), t('Cedar forest', 'غابة الأرز')];
+---
+
+<figure data-demo="mattai">
+  <div class="scene reveal" dir="ltr">
+    <img
+      src="/images/figure-2.webp"
+      srcset="/images/figure-2-sm.webp 720w, /images/figure-2.webp 1260w"
+      sizes="(max-width:850px) 90vw, 52vw"
+      fetchpriority="low"
+      alt={t(
+        'Courtyard of Mar Mattai in the published RealityCapture model',
+        'باحة مار متى في نموذج رياليتي كابتشر المنشور',
+      )}
+      width="1260"
+      height="709"
+      loading="lazy"
+    />
+    <canvas aria-hidden="true"></canvas>
+    <div class="divider">
+      <span>
+        <Icon name="move" size={23} />
+      </span>
+    </div>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="38"
+      aria-label={t(
+        'Reveal the monastery model from the illustrative points',
+        'أظهر نموذج الدير من النقاط التوضيحية',
+      )}
+    />
+  </div>
+  <figcaption class="control-line" dir="ltr">
+    <span dir={ar ? 'rtl' : 'ltr'}>{t('Simulated points', 'نقاط محاكاة')}</span>
+    <Icon name="move" />
+    <span dir={ar ? 'rtl' : 'ltr'}>{t('Published model', 'النموذج المنشور')}</span>
+  </figcaption>
+  <small class="credit">
+    {t('Fig. 2, detail', 'تفصيل من الشكل ٢')} ·{' '}
+    <a href="https://doi.org/10.18420/inf2025_60">Mohammed &amp; Alabid</a> ·{' '}
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+  </small>
+</figure>
+<figure data-demo="signal" hidden>
+  <div class="scene traffic">
+    <Intersection />
+  </div>
+  <div class="control-line">
+    <label for="queue">{t('Cars waiting', 'السيارات المنتظرة')}</label>
+    <input id="queue" type="range" min="1" max="6" value="4" />
+    <button id="priority" aria-pressed="false">
+      {t('Ambulance', 'إسعاف')}
+    </button>
+  </div>
+  <div class="phase-line">
+    <span class="credit" role="status" id="phase"></span>
+    <button id="signal-play">
+      {t('Run cycle', 'شغّل الدورة')}
+      <Icon name="right" size={16} />
+    </button>
+  </div>
+  <figcaption class="credit signal-info">
+    {t('Timing simulation, no live detection', 'محاكاة للتوقيت دون رصد مباشر')}
+  </figcaption>
+</figure>
+<figure data-demo="library" hidden>
+  <div class="scene shelves">
+    <div class="shelf">
+      {titles.map((title, i) => (
+        <button data-book={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span>{title}</span>
+          <img src="/mark.svg" alt="" width="30" height="30" />
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="control-line">
+    <span role="status" id="borrow-status"></span>
+    <button id="borrow">{t('Tap NFC card', 'مرّر بطاقة NFC')}</button>
+  </div>
+  <figcaption class="credit">
+    {t(
+      'Choose a book, identify the reader and record a loan. Sample catalogue.',
+      'اختر كتاباً وعرّف القارئ ثم سجّل الاستعارة. الفهرس تجريبي.',
+    )}
+  </figcaption>
+</figure>
+<figure data-demo="camera" hidden>
+  <div class="scene panorama" dir="ltr">
+    <img
+      loading="lazy"
+      src="/images/babylon.webp"
+      alt={t(
+        'Imagined panorama of Babylon with a blue gate, a ziggurat and a river',
+        'بانوراما متخيلة لبابل فيها بوابة زرقاء وزقورة ونهر',
+      )}
+      width="1800"
+      height="600"
+      draggable="false"
+    />
+  </div>
+  <div class="control-line">
+    <label for="pan">{t('Pan the view', 'حرّك المشهد')}</label>
+    <input type="range" dir="ltr" min="0" max="100" value="10" id="pan" />
+    <output for="pan"></output>
+  </div>
+  <figcaption class="credit">
+    {t(
+      'Drag to explore this AI illustration of Babylon. Visit the linked tours for the original scenes.',
+      'اسحب لاستكشاف رسم لبابل مولّد بالذكاء الاصطناعي. شاهد المشاهد الأصلية في روابط الجولات.',
+    )}
+  </figcaption>
+</figure>
+<figure data-demo="city" hidden>
+  <div class="scene city" dir="ltr">
+    <svg viewBox="0 0 720 400" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <pattern
+          width="138"
+          height="115"
+          id="streets"
+          patternTransform="rotate(-24)"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="138" height="115" fill="#ede1c8" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect
+              x={(i % 4) * 34 + 1}
+              y={Math.floor(i / 4) * 38 + 2}
+              width={i % 3 === 0 ? 28 : 31}
+              height={32}
+              fill={i % 3 === 0 ? '#c8b697' : '#d6c5a9'}
+            />
+          ))}
+          <path
+            d="M12 19h44v42H12zM84 20h33v75H84zM12 94h46"
+            stroke-width="2"
+            stroke="#ede1c8"
+            fill="none"
+          />
+        </pattern>
+      </defs>
+      <rect width="720" height="400" fill="url(#streets)" />
+      <path
+        d="m15 0 144 127 40 129 169 24 290 120M0 247l280-91L513 4M463 400l16-163L720 80"
+        fill="none"
+        stroke="#fff3db"
+        stroke-width="12"
+      />
+      <path
+        d="M275-30C415 106 262 176 442 279Q492 308 547 420"
+        fill="none"
+        stroke="#708f92"
+        stroke-width="60"
+      />
+      <path
+        d="M275-30C415 106 262 176 442 279Q492 308 547 420"
+        fill="none"
+        stroke="#97b3b1"
+        stroke-width="54"
+      />
+      <path d="m260 128 146 16M344 304l127-80" stroke="#816e55" stroke-width="16" />
+      <path d="m260 128 146 16M344 304l127-80" stroke="#fff3db" stroke-width="11" />
+      <path
+        d="m159 127 40 129 145 48 127-80 92-136"
+        stroke="#904327"
+        stroke-width="4"
+        stroke-dasharray="8 7"
+        fill="none"
+      />
+    </svg>
+    {sites.map((name, i) => (
+      <button
+        aria-label={i + 1 + ' ' + name}
+        data-name={name}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        data-place={i}
+      >
+        {i + 1}
+      </button>
+    ))}
+  </div>
+  <div class="control-line">
+    <b id="place" role="status"></b>
+    <button id="stop">
+      {t('Next stop', 'المحطة التالية')}
+      <Icon name="right" />
+    </button>
+  </div>
+  <figcaption class="credit">
+    {t(
+      'Pick a landmark on this schematic route. Locations are illustrative.',
+      'اختر معلماً على المسار التخطيطي. المواقع تقريبية.',
+    )}
+  </figcaption>
+</figure>
+<figure data-demo="film" hidden>
+  <div class="scene frames">
+    {shots.map((shot, i) => (
+      <button
+        data-shot={i}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        aria-label={'0' + (i + 1) + ' ' + shot}
+        data-name={shot}
+      >
+        <span dir="ltr">0{i + 1}</span>
+      </button>
+    ))}
+  </div>
+  <div class="control-line">
+    <label for="timeline">{t('Edit', 'المونتاج')}</label>
+    <input type="range" min="0" max="99" id="timeline" value="0" dir="ltr" />
+    <output for="timeline">{shots[0]}</output>
+  </div>
+  <figcaption class="credit">
+    {t(
+      'Scrub through a sample storyboard with new illustrations. The original trailer is linked separately.',
+      'مرّر عبر لوحة قصة توضيحية برسوم جديدة. الإعلان الأصلي متاح عبر الرابط.',
+    )}
+  </figcaption>
+</figure>
