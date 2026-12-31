@@ -6,7 +6,7 @@ import '../styles/global.css';
 const { lang } = Astro.props;
 const ar = lang === 'ar';
 const t = (en, arabic) => (ar ? arabic : en);
-const me = t('Ali Bashar Alabid', 'علي بشار العبد');
+const me = t('Ali Bashar Alabid', 'علي بشار العبيد');
 const title =
   me +
   t(' — AI Developer & Digital Heritage Researcher', ' — مطوّر ذكاء اصطناعي وباحث في التراث الرقمي');
@@ -88,7 +88,7 @@ const imageDescription = t(
       <div class="wrap bar">
         <a class="brand" href="#home">
           <img src="/mark.svg" width="43" height="43" alt="" />
-          {t('Ali Alabid', 'علي العبد')}
+          {t('Ali Alabid', 'علي العبيد')}
         </a>
         <nav id="nav" aria-label={t('Main', 'الرئيسية')}>
           {nav.map(([id, text]) => (
@@ -124,7 +124,7 @@ const imageDescription = t(
             <h1 id="name" aria-label={me}>
               {t('Ali Bashar', 'علي بشار')}
               <br />
-              <em>{t('Alabid', 'العبد')}</em>
+              <em>{t('Alabid', 'العبيد')}</em>
             </h1>
             <p>{intro}</p>
             <div class="actions">
