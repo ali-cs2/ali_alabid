@@ -1,0 +1,146 @@
+---
+import Icon from './Icon.astro';
+import Demos from './Demos.astro';
+import { collection } from '../lib/work';
+import { profile } from '../lib/profile';
+import '../styles/work.css';
+import '../styles/models.css';
+const { ar } = Astro.props;
+const t = (en, arabic) => (ar ? arabic : en);
+const work = collection(ar);
+const { more } = profile(t);
+const short = [
+  t('Mar Mattai', 'مار متى'),
+  'SmartSignal',
+  t('Library', 'المكتبة'),
+  t('Virtual tours', 'جولات افتراضية'),
+  t('Discover Mosul', 'اكتشف الموصل'),
+  t('Gilgamesh', 'جلجامش'),
+];
+const notes = [
+  t(
+    'Explore Nineveh through a story. Walk the city, look for clues and solve riddles to recover its missing seals.',
+    'تجوّل في نينوى ضمن حكاية، وتتبّع الأدلة وحلّ الألغاز لاستعادة ألواحها المفقودة.',
+  ),
+  t(
+    'A digital gallery tells the story of Iraq through ten paintings. Choose a painting to explore its place in the story.',
+    'تروي عشر لوحات حكاية العراق في معرض رقمي. اختر لوحة لتكتشف مكانها في الحكاية.',
+  ),
+  t(
+    'Browse historical newspapers and archival documents from Dr. Wael’s collection. The pages preserve the voices and headlines of their time.',
+    'تصفّح صحفاً تاريخية ووثائق أرشيفية من مجموعة الدكتور وائل. تحفظ هذه الصفحات أصوات زمنها وعناوينه.',
+  ),
+];
+---
+
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 id="work-title">
+        {t('Selected', 'مشاريع')} <em>{t('work', 'مختارة')}</em>
+      </h2>
+      <div class="chooser">
+        <span class="mono" dir="ltr" id="counter" aria-live="polite">
+          01 / 06
+        </span>
+        <button class="round" id="previous" aria-label={t('Previous project', 'المشروع السابق')}>
+          <Icon name="right" size={22} />
+        </button>
+        <button class="round" id="next" aria-label={t('Next project', 'المشروع التالي')}>
+          <Icon name="right" size={22} />
+        </button>
+      </div>
+    </div>
+    <div class="index chooser" role="group" aria-label={t('Select a project', 'اختر مشروعاً')}>
+      {work.map((item, i) => (
+        <button data-project={item.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {short[i]}
+        </button>
+      ))}
+      <select aria-label={t('Choose a project', 'اختر مشروعاً')}>
+        {work.map((item, i) => (
+          <option value={i}>{item.title}</option>
+        ))}
+      </select>
+    </div>
+    <div class="spread">
+      <div class="demo">
+        <Demos ar={ar} />
+        <div id="mechanism" hidden>
+          <div id="model" aria-hidden="true"></div>
+          <div class="control-line">
+            <label for="separate">{t('Separate layers', 'باعد بين الطبقات')}</label>
+            <input type="range" value="100" min="0" max="100" id="separate" />
+            <output for="separate" dir="ltr">
+              100%
+            </output>
+          </div>
+        </div>
+        {work.map((item, i) => (
+          <div class="controls" hidden={i !== 0}>
+            <button class="anatomy" aria-expanded="false" aria-controls={'layers-' + item.id}>
+              <Icon name="layers" size={21} />
+              <span>{t('Exploded view', 'عرض مفكّك')}</span>
+              <Icon name="plus" />
+            </button>
+            <div class="layers" id={'layers-' + item.id} hidden>
+              <div class="parts" role="group" aria-label={t('Select layer', 'اختر طبقة')}>
+                {item.parts.map(([label], j) => (
+                  <button data-part={j} aria-pressed={j === 0 ? 'true' : 'false'}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p aria-live="polite">
+                {item.parts.map(([, copy], j) => (
+                  <span hidden={j !== 0}>{copy}</span>
+                ))}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="description">
+        {work.map((item, i) => (
+          <article hidden={i !== 0} data-entry={item.id}>
+            <div class="field">{item.field}</div>
+            <h3>{item.title}</h3>
+            <b class="role">{item.role}</b>
+            <p>{item.copy}</p>
+            {item.links.length > 0 && (
+              <div class="links">
+                {item.links.map(([text, url]) => (
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    {text}
+                    <Icon name="arrow" size={16} />
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="archive">
+      <h3>{t('Digital collections', 'مجموعات رقمية')}</h3>
+      <div>
+        {more.map(([name, field, url], i) => (
+          <details name="archive">
+            <summary>
+              {name}
+              <Icon name="plus" size={23} />
+            </summary>
+            <div class="note">
+              <p>{notes[i]}</p>
+              <a class="textlink" href={url} target="_blank" rel="noopener noreferrer">
+                {t('Open', 'افتح')} {field.toLowerCase()}
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/work.js"></script>

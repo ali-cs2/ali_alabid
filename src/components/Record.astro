@@ -1,0 +1,267 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../lib/profile';
+import '../styles/record.css';
+const { ar } = Astro.props;
+const t = (en, arabic) => (ar ? arabic : en);
+const { achievements } = profile(t);
+const paper = 'https://doi.org/10.18420/inf2025_60';
+const record = [
+  [
+    t('Experience', 'الخبرة'),
+    t('Head of Operations', 'مدير العمليات'),
+    t(
+      'At the Al-Noor Center for Digital Heritage, I coordinate software, AI and 3D digitization teams. I work with technical and nontechnical colleagues to plan documentation and virtual visits.',
+      'أنسّق عمل فرق البرمجيات والذكاء الاصطناعي والرقمنة ثلاثية الأبعاد في مركز النور للتراث الرقمي، وأعمل مع زملائي من مختلف الاختصاصات للتخطيط للتوثيق والزيارات الافتراضية.',
+    ),
+  ],
+  [
+    t('Education', 'التعليم'),
+    t('Computer Science, Al-Noor University', 'علوم الحاسوب، جامعة النور'),
+    t(
+      'Bachelor’s degree in progress in Mosul, with graduation expected in July 2027. My studies focus on software engineering, computer vision and digital heritage.',
+      'أدرس البكالوريوس في الموصل وأتوقّع التخرّج في تموز 2027. أركّز في دراستي على هندسة البرمجيات والرؤية الحاسوبية والتراث الرقمي.',
+    ),
+  ],
+  [
+    t('Academic training', 'التدريب الأكاديمي'),
+    t('Digitalization of Cultural Heritage', 'رقمنة التراث الثقافي'),
+    t(
+      'I completed international training through Brandenburg University of Applied Sciences, Germany.',
+      'أتممت تدريباً دولياً في رقمنة التراث الثقافي من خلال جامعة براندنبورغ للعلوم التطبيقية في ألمانيا.',
+    ),
+  ],
+];
+const skills = [
+  [t('Software', 'البرمجيات'), 'Python, JavaScript, PHP, MySQL, SQL, C#, Java, HTML, CSS, Git'],
+  [
+    t('AI & vision', 'الذكاء الاصطناعي والرؤية'),
+    t(
+      'YOLO training, object detection, workflow automation and generative AI integration',
+      'تدريب نماذج YOLO، كشف الأجسام، أتمتة سير العمل ودمج الذكاء الاصطناعي التوليدي',
+    ),
+  ],
+  [
+    t('Heritage', 'التراث'),
+    t(
+      'Photogrammetry, 3D reconstruction, digital twins, virtual museums and 360° tours',
+      'المسح التصويري، إعادة البناء ثلاثي الأبعاد، التوائم الرقمية، المتاحف الافتراضية والجولات بزاوية ٣٦٠ درجة',
+    ),
+  ],
+];
+---
+
+<section id="research" aria-labelledby="research-title">
+  <div class="wrap">
+    <h2 id="research-title">{t('Research', 'البحث العلمي')}</h2>
+    <div class="study">
+      <div>
+        <h3>
+          {t(
+            'Photogrammetry based digital twin for Mar Mattai Monastery',
+            'توأم رقمي لدير مار متى باستخدام المسح التصويري',
+          )}
+        </h3>
+        <div class="byline">
+          {t('Areej Mohammed & Ali Alabid', 'أريج محمد وعلي العبيد')} · <bdi>INFORMATIK 2025</bdi>
+        </div>
+        <p>
+          {t(
+            'The arches of Mar Mattai rise against a mountainside northeast of Mosul. How much of their detail could we preserve from the air?',
+            'ترتفع أقواس دير مار متى على سفح جبل شمال شرقي الموصل. ما مقدار التفاصيل التي يمكننا حفظها من الجو؟',
+          )}
+        </p>
+        <p>
+          {t(
+            'We aligned 198 drone images and filtered mismatched points. The resulting cloud held more than 60 million points. We reduced the mesh to two million faces before applying textures.',
+            'حاذينا 198 صورة جوية واستبعدنا النقاط غير المتطابقة. احتوت السحابة الناتجة على أكثر من 60 مليون نقطة. خفّضنا عدد أوجه الشبكة إلى مليونين قبل إضافة الخامات.',
+          )}
+        </p>
+        <div class="links">
+          <a href={paper}>
+            {t('Read publication', 'اقرأ البحث')}
+            <Icon name="arrow" />
+          </a>
+          <a href="https://pih.education/projects">
+            {t('Project showcase', 'معرض المشاريع')}
+            <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+      <figure class="cloud">
+        <div class="mono">
+          <span>{t('Illustrative model', 'نموذج توضيحي')}</span>
+          <span id="quantity" dir="ltr"></span>
+        </div>
+        <canvas
+          id="twin"
+          width="1000"
+          height="740"
+          role="img"
+          aria-label={t(
+            'Rotatable point model of a building with a belfry',
+            'نموذج نقطي قابل للتدوير لمبنى ذي برج جرس',
+          )}
+        ></canvas>
+        <div class="control-line">
+          <label for="orbit">{t('Orbit', 'زاوية الدوران')}</label>
+          <input type="range" min="0" max="360" value="35" id="orbit" dir="ltr" />
+          <button id="spin" aria-pressed="false">
+            <Icon name="move" />
+            <span>{t('Rotate', 'تدوير')}</span>
+          </button>
+        </div>
+        <div
+          class="sampling"
+          role="group"
+          aria-label={t('Point cloud settings', 'خيارات السحابة النقطية')}
+        >
+          <button data-stride="5" aria-pressed="false">
+            {t('Sparse', 'متباعدة')}
+          </button>
+          <button data-stride="1" aria-pressed="true">
+            {t('Dense', 'كثيفة')}
+          </button>
+          <button id="zoom" aria-pressed="false">
+            <Icon name="lens" />
+            {t('Detail', 'تفاصيل')}
+          </button>
+        </div>
+        <figcaption>
+          {t(
+            'Drag to rotate the diagram. Points come from the illustration, independent of the survey.',
+            'اسحب لتدوير الرسم. النقاط مولّدة من الرسم التوضيحي ومستقلة عن بيانات المسح.',
+          )}
+        </figcaption>
+      </figure>
+    </div>
+    <figure class="compare">
+      <div class="comparison">
+        <h4>{t('A closer look', 'نظرة عن قرب')}</h4>
+        <p>
+          {t(
+            'Compare the stairs, paving and shadows in the aerial photograph and the reconstruction. Both views are from our paper.',
+            'قارن الدرج والبلاط والظلال في الصورة الجوية وإعادة البناء. الصورتان من بحثنا.',
+          )}
+        </p>
+        <figcaption>
+          {t('Fig. 3, resized', 'الشكل ٣، بحجم مصغّر')} · <a href={paper}>Mohammed &amp; Alabid</a> ·{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        </figcaption>
+      </div>
+      {[
+        [6, t('Photograph', 'صورة جوية')],
+        [4, t('Digital twin', 'توأم رقمي')],
+      ].map(([i, label]) => (
+        <div>
+          <img
+            src={'/images/figure-' + i + '.webp'}
+            srcset={'/images/figure-' + i + '-sm.webp 720w, /images/figure-' + i + '.webp 1030w'}
+            sizes="(max-width:850px) 44vw, 25vw"
+            fetchpriority="low"
+            width="1030"
+            height="900"
+            loading="lazy"
+            alt={label}
+          />
+          <span>{label}</span>
+        </div>
+      ))}
+    </figure>
+  </div>
+</section>
+<section id="about" class="wrap" aria-labelledby="about-title">
+  <div class="bio">
+    <img
+      src="/images/ali.webp"
+      width="780"
+      height="780"
+      loading="lazy"
+      alt={t('Ali Bashar Alabid', 'علي بشار العبيد')}
+    />
+    <div>
+      <h2 id="about-title">
+        {t('About', 'عنّي')} <em>{t('me', '')}</em>
+      </h2>
+      <p>
+        {t(
+          'I’m Ali Bashar Alabid, a computer science student in Mosul, Iraq. I build software for the places I know, from a lending desk at my university to a digital version of a monastery in the mountains.',
+          'أنا علي بشار العبيد، طالب علوم حاسوب في الموصل بالعراق. أطوّر برمجيات لأماكن أعرفها، من مكتب الإعارة في جامعتي إلى نسخة رقمية لدير في الجبال.',
+        )}
+      </p>
+      <p>
+        {t(
+          'I work in Arabic and English. My teams have ranged from four people building an adaptive signal to 21 gathering stories and checking facts about Mosul.',
+          'أعمل بالعربية والإنجليزية. قدت فريقاً من أربعة أشخاص لبناء إشارة مرور متكيّفة، وفريقاً من 21 شخصاً لجمع القصص والمعلومات عن الموصل والتحقق منها.',
+        )}
+      </p>
+      <div class="links">
+        <a href="/files/resume-cv.pdf">
+          {t('View CV', 'عرض السيرة')}
+          <Icon name="arrow" />
+        </a>
+        <a href="https://orcid.org/0009-0009-2194-619X">
+          ORCID
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="history">
+    {record.map(([type, title, description], i) => (
+      <div class="entry">
+        <b>{type}</b>
+        <div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          {i === 0 && (
+            <a class="textlink" href="https://center.alnoor.edu.iq/en">
+              {t('Visit the center', 'زيارة المركز')}
+              <Icon name="arrow" />
+            </a>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="entry skills">
+    <b>{t('Skills & tools', 'المهارات والأدوات')}</b>
+    <dl>
+      {skills.map(([label, items]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{items}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="entry honors">
+    <b>{t('Recognition & leadership', 'الإنجازات والقيادة')}</b>
+    <dl>
+      {achievements.map(([title, detail]) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<script>
+  import { pointStudy } from '../scripts/cloud';
+  const c = document.querySelector('.cloud');
+  const watch = new IntersectionObserver(
+    async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      watch.disconnect();
+      try {
+        const { draw } = await import('../lib/exhibits');
+        pointStudy(draw, matchMedia('(prefers-reduced-motion: reduce)'));
+      } catch {
+        c.hidden = true;
+      }
+    },
+    { rootMargin: '240px' },
+  );
+  watch.observe(c);
+</script>

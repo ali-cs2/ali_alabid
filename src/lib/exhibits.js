@@ -10,7 +10,10 @@ export function draw(id, record) {
     parts[index] += markup;
   };
   function box(x, y, z, w, d, h, tone = '', r = 1.1) {
-    if (record && z >= 0) record({ x, y, z, w, d, h, tone });
+    if (record) {
+      if (z >= 0) record({ x, y, z, w, d, h, tone });
+      return;
+    }
     const plan = { x, y, w, d, r };
     add(solidSvg(slabOf(plan, z, h, projection, 4, Math.min(0.65, h / 3)), { className: tone }));
   }
@@ -324,7 +327,7 @@ export function draw(id, record) {
     );
   }
   return (
-    '<svg viewBox="0 0 600 470" xmlns="http://www.w3.org/2000/svg"><g class="rig">' +
+    '<svg viewBox="0 -6 600 534" xmlns="http://www.w3.org/2000/svg"><g class="rig">' +
     parts.map((p, i) => '<g class="assembly" data-layer="' + i + '">' + p + '</g>').join('') +
     '</g></svg>'
   );

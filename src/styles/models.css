@@ -1,0 +1,60 @@
+.assembly {
+  fill: #393837;
+  stroke-width: 0.55;
+  stroke: #8f8c85;
+  stroke-linejoin: round;
+}
+.iso-solid {
+  --top: #636260;
+  --base: #353434;
+  --edge: #c1beb7;
+  stroke: none;
+}
+.iso-solid.stone {
+  --top: #d4c6af;
+  --base: #a68c70;
+  --edge: #ead4b0;
+}
+.iso-solid.steel {
+  --top: #d5d1c9;
+  --base: #8c8b86;
+  --edge: #d8d6ca;
+}
+.iso-solid.dark {
+  --top: #41403d;
+  --base: #222120;
+  --edge: #aaa69c;
+}
+.iso-solid.amber {
+  --top: #ff9d58;
+  --base: #cf5523;
+  --edge: #ffb97e;
+}
+.iso-fill {
+  fill: var(--base);
+}
+.iso-top {
+  fill: var(--top);
+}
+.iso-shade {
+  fill: #000;
+  opacity: 0.1;
+}
+.iso-shade[data-shade='0'] {
+  opacity: 0.48;
+}
+.iso-shade[data-shade='1'] {
+  opacity: 0.33;
+}
+.iso-shade[data-shade='2'] {
+  opacity: 0.17;
+}
+.iso-line {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.55;
+}
+.iso-crease,
+.iso-bevel {
+  opacity: 0.55;
+}
